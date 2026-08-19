@@ -1,0 +1,219 @@
+<section class="page">
+
+  <h1>
+    Wood Products
+  </h1>
+
+  @if (loading()) {
+    <p>Loading products...</p>
+  }
+
+  @if (message()) {
+    <p>{{ message() }}</p>
+  }
+
+  <div class="product-list">
+
+    @for (
+      product of products();
+      track product._id
+    ) {
+
+      <article class="product-card">
+
+        <h2>
+          {{ product.name }}
+        </h2>
+
+        <p>
+          {{ product.description }}
+        </p>
+
+        <p>
+          Wood Type:
+          {{ product.woodType }}
+        </p>
+
+        <p>
+          Stock:
+          {{ product.stock }}
+          {{ product.unit }}
+        </p>
+
+        <p>
+          Minimum Stock:
+          {{ product.minStock }}
+        </p>
+
+        <p>
+          Price:
+          {{ product.price }}
+          EGP
+        </p>
+
+        <p>
+          Supplier:
+          {{ product.supplier }}
+        </p>
+
+        <p>
+          Status:
+          {{ product.active ? "Active" : "Inactive" }}
+        </p>
+
+        <button
+          type="button"
+          (click)="deleteProduct(product._id)"
+        >
+          Delete
+        </button>
+
+        <button
+          type="button"
+          (click)="startEdit(product)"
+        >
+          Edit
+        </button>
+      </article>
+
+    } @empty {
+
+      <p>
+        No products found.
+      </p>
+
+    }
+
+  </div>
+
+  <section class="form-section">
+
+    <h2>
+      Add Product
+    </h2>
+
+    <form
+      (ngSubmit)="saveProduct()"
+    >
+
+      <label>
+        Product Name
+
+        <input
+          type="text"
+          name="name"
+          [(ngModel)]="form.name"
+          required
+        />
+      </label>
+
+      <label>
+        Description
+
+        <textarea
+          name="description"
+          [(ngModel)]="form.description"
+        ></textarea>
+      </label>
+
+      <label>
+        Wood Type
+
+        <input
+          type="text"
+          name="woodType"
+          [(ngModel)]="form.woodType"
+          required
+        />
+      </label>
+
+      <label>
+        Unit
+
+        <select
+          name="unit"
+          [(ngModel)]="form.unit"
+        >
+          <option value="Meter">
+            Meter
+          </option>
+
+          <option value="Square Meter">
+            Square Meter
+          </option>
+
+          <option value="Cubic Meter">
+            Cubic Meter
+          </option>
+
+          <option value="Piece">
+            Piece
+          </option>
+        </select>
+      </label>
+
+      <label>
+        Stock
+
+        <input
+          type="number"
+          name="stock"
+          [(ngModel)]="form.stock"
+          min="0"
+          required
+        />
+      </label>
+
+      <label>
+        Minimum Stock
+
+        <input
+          type="number"
+          name="minStock"
+          [(ngModel)]="form.minStock"
+          min="0"
+          required
+        />
+      </label>
+
+      <label>
+        Price
+
+        <input
+          type="number"
+          name="price"
+          [(ngModel)]="form.price"
+          min="0"
+          required
+        />
+      </label>
+
+      <label>
+        Supplier
+
+        <input
+          type="text"
+          name="supplier"
+          [(ngModel)]="form.supplier"
+        />
+      </label>
+
+      <label>
+        <input
+          type="checkbox"
+          name="active"
+          [(ngModel)]="form.active"
+        />
+
+        Active
+      </label>
+
+      <button type="submit">
+        Save Product
+      </button>
+
+    </form>
+
+  </section>
+
+</section>
